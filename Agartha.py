@@ -24,7 +24,7 @@ except:
     print "==== ERROR ====" + "\n\nFailed to load dependencies.\n" +str(sys.exc_info()[1]) +"\n\n==== ERROR ====\n\n"
     sys.exit(1)
 
-VERSION = "3.1021"
+VERSION = "3.1022"
 url_regex = r'(log|sign|time)([-_+%0-9]{0,5})(off|out)|(expire|kill|terminat|delete|remove)'
 ext_regex = r'^\.(gif|jpg|jpeg|png|css|js|ico|svg|eot|woff2|ttf|otf)$'
 
@@ -1732,6 +1732,7 @@ given request then
         if sum(1 for line in self._tbBambdasScopeURLs.text.splitlines() if line.strip() == '/') == 1:
             bambdas += "String[] targetPaths = {\"/.*\"};\n"
         elif self._tbBambdasScopeURLs.text != self._txBambdasScopeURLs and self._tbBambdasScopeURLs.text.strip():
+            bambdas += '// ' + ', '.join(line.strip() for line in self._tbBambdasScopeURLs.text.splitlines() if line.strip()) + "\n"
             targetPaths = "{"
             for line in list(dict.fromkeys(self._tbBambdasScopeURLs.text.splitlines())):
                 if line.strip() and not line.strip().startswith("#"):
@@ -1748,6 +1749,7 @@ given request then
         if self._tbBambdasBlackListedURLs.getText() != '/' and self._tbBambdasBlackListedURLs.getText().strip() and self._tbBambdasBlackListedURLs.getText() != self._txBambdasBlackListedURLs:
             bambdas += "// Black-Listed / Unwanted URLs\n"
             if self._tbBambdasBlackListedURLs.text != self._txBambdasBlackListedURLs:
+                bambdas += '// ' + ', '.join(line.strip() for line in self._tbBambdasBlackListedURLs.text.splitlines() if line.strip()) + "\n"
                 targetBlackListUrls = "{"
                 for line in list(dict.fromkeys(self._tbBambdasBlackListedURLs.text.splitlines())):
                     if line.strip() and not line.strip().startswith("#"):
@@ -1764,6 +1766,7 @@ given request then
 
         bambdas += "// Already-tested URLs (mark as completed).\n"
         if self._tbBambdasScopeDoneURLs.text != self._txBambdasScopeDoneURLs and self._tbBambdasScopeDoneURLs.text:
+            bambdas += '// ' + ', '.join(line.strip() for line in self._tbBambdasScopeDoneURLs.text.splitlines() if line.strip()) + "\n"
             targetPaths = "{"
             for line in list(dict.fromkeys(self._tbBambdasScopeDoneURLs.text.splitlines())):
                 if line.strip() and not line.strip().startswith("#"):
