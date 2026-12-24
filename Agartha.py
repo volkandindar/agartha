@@ -24,7 +24,7 @@ except:
     print "==== ERROR ====" + "\n\nFailed to load dependencies.\n" +str(sys.exc_info()[1]) +"\n\n==== ERROR ====\n\n"
     sys.exit(1)
 
-VERSION = "3.1022"
+VERSION = "3.1023"
 url_regex = r'(log|sign|time)([-_+%0-9]{0,5})(off|out)|(expire|kill|terminat|delete|remove)'
 ext_regex = r'^\.(gif|jpg|jpeg|png|css|js|ico|svg|eot|woff2|ttf|otf)$'
 
@@ -1615,6 +1615,7 @@ given request then
             self._lblBambdasNotification2.setForeground(Color.red)
             return
         
+        self._tbBambdasScopeURLs.setText(self._tbBambdasScopeURLs.getText().replace(",", "\n"))
         for line in self._tbBambdasScopeURLs.getText().splitlines():
             if self._tbBambdasScopeURLs.text != self._txBambdasScopeURLs and self._tbBambdasScopeURLs.text.strip() and line.strip():
                 if line.strip().startswith("/*") or line.strip() == "/":
@@ -1628,6 +1629,7 @@ given request then
                     self._lblBambdasNotification2.setForeground(Color.red)
                     return
         
+        self._tbBambdasScopeDoneURLs.setText(self._tbBambdasScopeDoneURLs.getText().replace(",", "\n"))
         for line in self._tbBambdasScopeDoneURLs.getText().splitlines():
             if self._tbBambdasScopeDoneURLs.text != self._txBambdasScopeDoneURLs and self._tbBambdasScopeDoneURLs.text and line.strip():
                 if line.strip().startswith("/*") or line.strip() == "/":
@@ -1643,6 +1645,7 @@ given request then
                     self._lblBambdasNotification2.setForeground(Color.red)
                     return
 
+        self._tbBambdasBlackListedURLs.setText(self._tbBambdasBlackListedURLs.getText().replace(",", "\n"))
         for line in self._tbBambdasBlackListedURLs.getText().splitlines():
             if self._tbBambdasBlackListedURLs.text != self._txBambdasBlackListedURLs and self._tbBambdasBlackListedURLs.text.strip() and line.strip():
                 if line.strip().startswith("/*") or line.strip() == "/":
