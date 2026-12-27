@@ -24,7 +24,7 @@ except:
     print "==== ERROR ====" + "\n\nFailed to load dependencies.\n" +str(sys.exc_info()[1]) +"\n\n==== ERROR ====\n\n"
     sys.exit(1)
 
-VERSION = "3.1024"
+VERSION = "3.1025"
 url_regex = r'(log|sign|time)([-_+%0-9]{0,5})(off|out)|(expire|kill|terminat|delete|remove)'
 ext_regex = r'^\.(gif|jpg|jpeg|png|css|js|ico|svg|eot|woff2|ttf|otf)$'
 
@@ -1626,7 +1626,7 @@ given request then
                     self._lblBambdasNotification2.text = "One or more of the test scope URLs contain spaces."
                     self._lblBambdasNotification2.setForeground(Color.red)
                     return
-                if not line.strip().startswith("/") and not line.strip().startswith("#"):
+                if line.strip() and not line.strip().startswith(("/", "#")):
                     self._lblBambdasNotification2.text = "Make sure all URLs in Testing Scope begin with a '/'"
                     self._lblBambdasNotification2.setForeground(Color.red)
                     return
@@ -1644,7 +1644,7 @@ given request then
                     self._lblBambdasNotification2.text = "One or more of the tested URLs contain spaces."
                     self._lblBambdasNotification2.setForeground(Color.red)
                     return
-                if not line.strip().startswith("/") and not line.strip().startswith("#"):
+                if line.strip() and not line.strip().startswith(("/", "#")):
                     self._lblBambdasNotification2.text = "Make sure all URLs in Tested section begin with a '/'"
                     self._lblBambdasNotification2.setForeground(Color.red)
                     return
@@ -1664,7 +1664,7 @@ given request then
                     self._lblBambdasNotification2.text = "One or more of the Black-Listed URLs contain spaces."
                     self._lblBambdasNotification2.setForeground(Color.red)
                     return
-                if not line.strip().startswith("/") and not line.strip().startswith("#"):
+                if line.strip() and not line.strip().startswith(("/", "#")):
                     self._lblBambdasNotification2.text = "Make sure all URL in Black-Listed section begin with a '/'"
                     self._lblBambdasNotification2.setForeground(Color.red)
                     return
