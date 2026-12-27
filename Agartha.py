@@ -24,7 +24,7 @@ except:
     print "==== ERROR ====" + "\n\nFailed to load dependencies.\n" +str(sys.exc_info()[1]) +"\n\n==== ERROR ====\n\n"
     sys.exit(1)
 
-VERSION = "3.1025"
+VERSION = "3.1026"
 url_regex = r'(log|sign|time)([-_+%0-9]{0,5})(off|out)|(expire|kill|terminat|delete|remove)'
 ext_regex = r'^\.(gif|jpg|jpeg|png|css|js|ico|svg|eot|woff2|ttf|otf)$'
 
@@ -2160,7 +2160,7 @@ String responseHeader = isDownloadHeaderPresent ? headersString.toString() : "";
 
     // Highlight items that match testing scope
     for (String targetPath : targetPaths)
-        if (Pattern.compile(targetPath, Pattern.CASE_INSENSITIVE).matcher(path).find() && targetPath != null && !targetPath.trim().isEmpty()"""     
+        if (Pattern.compile(targetPath, Pattern.CASE_INSENSITIVE).matcher(path).find() && !suspiciousHit && targetPath != null && !targetPath.trim().isEmpty()"""     
         if self._cbBambdasColorScope.getSelectedIndex() == 0:
             bambdas += " && (requestResponse.annotations().highlightColor() == HighlightColor.NONE)"
         if self._cbBambdasScope.getSelectedIndex() == 2:
@@ -2171,7 +2171,7 @@ String responseHeader = isDownloadHeaderPresent ? headersString.toString() : "";
         bambdas += """
     // Highlight items already marked as tested
     for (String targetPath : targetPathsDone)
-        if (Pattern.compile(targetPath, Pattern.CASE_INSENSITIVE).matcher(path).find() && targetPath != null && !targetPath.trim().isEmpty()"""
+        if (Pattern.compile(targetPath, Pattern.CASE_INSENSITIVE).matcher(path).find() && !suspiciousHit && targetPath != null && !targetPath.trim().isEmpty()"""
         if self._cbBambdasColorScopeSecondary.getSelectedIndex() == 0:
             bambdas += " && (requestResponse.annotations().highlightColor() == HighlightColor.NONE)"
         if self._cbBambdasScope.getSelectedIndex() == 2:
@@ -2309,7 +2309,7 @@ if (!suspiciousHit && !matchedScope && !matchedDone)
         self._cbBambdasColorScope.setSelectedIndex(7)
         self._cbBambdasforWhat.setSelectedIndex(0)
         self._cbBambdasColorScopeSecondary.setSelectedIndex(9)
-        self._cbBambdasColorKeyWords.setSelectedIndex(0)
+        self._cbBambdasColorKeyWords.setSelectedIndex(1)
         self._cbBambdasDisplayDays.setSelectedIndex(5)
         self._cbBambdasProcessDays.setSelectedIndex(5)
         self._tbBambdasScopeURLs.setText(self._txBambdasScopeURLs)
